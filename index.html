@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WJGK9755"></script>
+<!-- Google Ads tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18612054796"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'AW-18612054796');
 </script>
 
 
@@ -679,6 +681,7 @@
 
   form.addEventListener("submit",async function(event){
     event.preventDefault();
+    if(submitButton.disabled) return;
     clearStatus();
 
     const name=document.getElementById("prototypeName").value.trim();
@@ -707,6 +710,21 @@
       try{result=await response.json()}catch(_){}
 
       if(!response.ok) throw new Error(result.error||"Unable to send request.");
+      if(result.success === false || result.ok === false) throw new Error(result.error||"Unable to send request.");
+
+      // Record a lead only after the server accepts the request.
+      try {
+        if(typeof gtag === "function") {
+          gtag('event', 'conversion', {
+            'send_to': 'AW-18612054796/kcFQCPrA08QdEIzW9apF',
+            'value': 1.0,
+            'currency': 'EUR'
+          });
+        }
+      } catch(trackingError) {
+        console.warn("Google Ads conversion tracking failed:", trackingError);
+      }
+
 
       showStatus("Request sent. Thank you — we will review your use case and get back to you.","success");
       form.reset();
