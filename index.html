@@ -462,6 +462,39 @@
     .prototype-claim-button:focus-visible{outline:3px solid #0968f6;outline-offset:4px}
     .prototype-claim-note{font-size:12px;color:#666;text-align:center;margin-top:3px}
     @media(max-width:480px){.prototype-action{grid-template-columns:1fr!important;justify-items:center}.prototype-claim{width:100%;max-width:300px}}
+    /* Feature photos — confined to Detect, Locate and Stay aware. */
+    .feature { min-width: 0; }
+    .feature-photo {
+      position: relative; margin: 18px 0 20px; aspect-ratio: 3 / 4;
+      overflow: hidden; border-radius: 12px; background: #f0f0f0;
+      display: grid; place-items: center;
+    }
+    .feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .feature-photo span { font-size: 13px; color: #777; text-align: center; padding: 12px; }
+    .feature p + p { margin-top: 12px; }
+
+    /* Feature cards: readable summaries and full-size screen photos */
+    .features-inner { max-width: 1280px; gap: 20px; }
+    .features .feature { padding: 22px; min-width: 0; }
+    .features .feature-number { margin-bottom: 12px; }
+    .features .feature-photo { margin-bottom: 8px; }
+    .feature-photo-link { display:block; color:inherit; text-decoration:none; }
+    .feature-photo-link:focus-visible { outline: 2px solid #0968f6; outline-offset: 4px; }
+    .feature-zoom { display:block; text-align:center; font-size:12px; color:#0968f6; font-weight:700; margin: 0 0 20px; }
+    .features .feature .feature-lead { font-weight:700; color:#111; font-size:17px; line-height:1.45; margin: 0 0 16px; }
+    .feature-points { list-style:none; padding:0; margin:0; display:grid; gap:13px; }
+    .feature-points li { position:relative; padding-left:19px; color:#555; font-size:15px; line-height:1.5; }
+    .feature-points li::before { content:'•'; position:absolute; left:0; color:#0968f6; font-weight:800; }
+    .feature-points strong { display:block; color:#111; font-size:15px; margin-bottom:2px; }
+    @media(max-width:760px) { .features .feature { padding:24px; } .feature-photo-link { max-width:460px; margin:auto; } }
+
+    .feature-lightbox { position:fixed; inset:0; margin:auto; width:100%; height:100%; max-width:none; max-height:none; padding:56px 18px 18px; border:0; background:transparent; color:white; overflow:hidden; }
+    .feature-lightbox[open] { display:flex; align-items:center; justify-content:center; }
+    .feature-lightbox::backdrop { background:rgba(0,0,0,.88); }
+    .feature-lightbox img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:8px; }
+    .feature-lightbox-close { position:absolute; top:12px; right:16px; width:40px; height:40px; border:0; border-radius:50%; background:#fff; color:#111; font:30px/1 Arial,sans-serif; cursor:pointer; }
+    body.feature-lightbox-open { overflow:hidden; }
+    .feature-photo-link { cursor:zoom-in; }
   </style>
 </head>
 <body>
@@ -509,29 +542,58 @@
         <article class="feature">
           <div class="feature-number">01</div>
           <h2>Detect</h2>
-          <p>
-            Identify nearby wireless activity and quickly see when a device or signal appears
-            in your surroundings.
-          </p>
+          <a class="feature-photo-link" href="images/new_photo1.jpg" aria-haspopup="dialog" aria-label="Open full-size photo">
+            <figure class="feature-photo">
+            <span aria-hidden="true">new_photo1.jpg</span>
+            <img src="images/new_photo1.jpg" alt="Live spectrum and detected device list" loading="lazy" onerror="this.hidden=true; this.style.display='none'" onload="this.previousElementSibling.hidden=true" />
+          </figure>
+            <span class="feature-zoom">Click to enlarge</span>
+          </a>
+          <p class="feature-lead">See which wireless devices are around you.</p>
+          <ul class="feature-points">
+            <li><strong>Device list</strong>No technical knowledge needed. See all detected nearby devices in a simple, scrollable list at the bottom of the screen.</li>
+            <li><strong>Ignore unwanted devices</strong>Remove devices you are not interested in from the list and focus only on those that matter to you.</li>
+            <li><strong>Live spectrum</strong>View wireless activity across the frequency band for professionals who need a more detailed view of radio signals.</li>
+          </ul>
         </article>
 
         <article class="feature">
           <div class="feature-number">02</div>
           <h2>Locate</h2>
-          <p>
-            Use directional signal information to understand where a transmitter is located
-            instead of relying on signal presence alone.
-          </p>
+          <a class="feature-photo-link" href="images/new_photo2.jpg" aria-haspopup="dialog" aria-label="Open full-size photo">
+            <figure class="feature-photo">
+            <span aria-hidden="true">new_photo2.jpg</span>
+            <img src="images/new_photo2.jpg" alt="Directional display for a selected device" loading="lazy" onerror="this.hidden=true; this.style.display='none'" onload="this.previousElementSibling.hidden=true" />
+          </figure>
+            <span class="feature-zoom">Click to enlarge</span>
+          </a>
+          <p class="feature-lead">Find where a selected signal comes from.</p>
+          <ul class="feature-points">
+            <li><strong>Select a device</strong>Choose a detected device from the list.</li>
+            <li><strong>Find its direction</strong>Turn the handheld unit and view the directional display.</li>
+            <li><strong>Narrow down the source</strong>Use relative signal direction to guide your search.</li>
+          </ul>
         </article>
 
         <article class="feature">
           <div class="feature-number">03</div>
           <h2>Stay aware</h2>
-          <p>
-            A portable, purpose-built tool for situational awareness, troubleshooting,
-            diagnostics, field work and personal security.
-          </p>
+          <a class="feature-photo-link" href="images/full_device.jpg" aria-haspopup="dialog" aria-label="Open full-size photo">
+            <figure class="feature-photo">
+            <span aria-hidden="true">full_device.jpg</span>
+            <img src="images/full_device.jpg" alt="Handheld device in use" loading="lazy" onerror="this.hidden=true; this.style.display='none'" onload="this.previousElementSibling.hidden=true" />
+          </figure>
+            <span class="feature-zoom">Click to enlarge</span>
+          </a>
+          <p class="feature-lead">Stay informed about wireless activity around you.</p>
+          <ul class="feature-points">
+            <li><strong>Take it anywhere</strong>Compact, handheld and battery-powered. Explore your surroundings without cables or a laptop.</li>
+            <li><strong>Unexpected signals</strong>Notice unfamiliar wireless activity.</li>
+            <li><strong>Privacy awareness</strong>Check for active signals that may come from wireless cameras or other transmitters.</li>
+            <li><strong>Drone awareness</strong>Detect activity in supported bands; a signal alone does not confirm the device type.</li>
+          </ul>
         </article>
+
       </div>
     </section>
 
@@ -772,5 +834,37 @@ referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
 <!-- End of Statcounter Code -->
 
 
+
+<dialog id="featureLightbox" class="feature-lightbox" aria-label="Enlarged product photo">
+  <button type="button" class="feature-lightbox-close" aria-label="Close photo" autofocus>×</button>
+  <img alt="" />
+</dialog>
+<script>
+(function () {
+  const dialog = document.getElementById('featureLightbox');
+  const photo = dialog.querySelector('img');
+  const close = dialog.querySelector('button');
+  let opener;
+  document.querySelectorAll('.feature-photo-link').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      const image = link.querySelector('img');
+      if (image.hidden || (image.complete && !image.naturalWidth)) return;
+      opener = link;
+      photo.src = link.href;
+      photo.alt = image.alt;
+      dialog.showModal();
+      document.body.classList.add('feature-lightbox-open');
+    });
+  });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('feature-lightbox-open');
+    photo.removeAttribute('src');
+    if (opener) opener.focus({preventScroll:true});
+  });
+})();
+</script>
 </body>
 </html>
