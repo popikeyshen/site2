@@ -698,7 +698,7 @@
     <div class="prototype-dialog" role="dialog" aria-modal="true" aria-labelledby="prototypeDialogTitle">
       <button class="prototype-close" type="button" id="closePrototypeModal" aria-label="Close">×</button>
       <h2 id="prototypeDialogTitle">Get a prototype</h2>
-      <p class="prototype-dialog-intro">Tell us a little about your interest. All fields are optional. Leave an email or other contact if you would like us to get back to you.</p>
+      <p class="prototype-dialog-intro">Tell us a little about your interest. Only your contact details are required; all other fields are optional.</p>
 
       <form class="prototype-form" id="prototypeForm">
         <div class="prototype-field">
@@ -752,13 +752,13 @@
         </div>
 
         <div class="prototype-field">
-          <label for="prototypeContact">Email or other contact</label>
-          <input id="prototypeContact" type="text" placeholder="you@example.com" maxlength="300" />
+          <label for="prototypeContact">Email, phone or WhatsApp <span style="font-weight:400;color:#888">(Required)</span></label>
+          <input id="prototypeContact" type="text" placeholder="Email or phone number" maxlength="300" required />
         </div>
 
         <div class="prototype-status" id="prototypeStatus" role="status" aria-live="polite"></div>
         <button class="prototype-button prototype-submit" id="prototypeSubmit" type="submit">Request a prototype</button>
-        <p class="prototype-form-note">Your request is sent directly to Sensitive Tools.</p>
+        <p class="prototype-form-note">No payment required. No commitment. We'll contact you if you're selected for a free prototype.</p>
       </form>
     </div>
   </div>
@@ -877,6 +877,11 @@
     const priorities=[...document.querySelectorAll('input[name="priority"]:checked')].map(el=>el.value);
     const description=document.getElementById("prototypeUse").value.trim();
     const contact=document.getElementById("prototypeContact").value.trim();
+    if (!contact) {
+      showStatus("Please enter your email, phone or WhatsApp.", "error");
+      document.getElementById("prototypeContact").focus();
+      return;
+    }
 
 
 
@@ -893,7 +898,7 @@
           useCases,
           priorities,
           description: description || "Not provided",
-          contact: contact || "Not provided"
+          contact
         })
       });
 
@@ -919,7 +924,7 @@
       }
 
 
-      showStatus("Request sent. Thank you for your interest! If you left contact details, we may get back to you.","success");
+      showStatus("Request sent. Thank you for your interest! We'll contact you if you're selected for a free prototype.","success");
       form.reset();
       document.getElementById("prototypeIsm").checked=true;
     }catch(error){
