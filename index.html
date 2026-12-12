@@ -698,12 +698,12 @@
     <div class="prototype-dialog" role="dialog" aria-modal="true" aria-labelledby="prototypeDialogTitle">
       <button class="prototype-close" type="button" id="closePrototypeModal" aria-label="Close">×</button>
       <h2 id="prototypeDialogTitle">Get a prototype</h2>
-      <p class="prototype-dialog-intro">Tell us briefly who you are and what you would use the device for.</p>
+      <p class="prototype-dialog-intro">Tell us a little about your interest. All fields are optional. Leave an email or other contact if you would like us to get back to you.</p>
 
       <form class="prototype-form" id="prototypeForm">
         <div class="prototype-field">
           <label for="prototypeName">Name / company / role</label>
-          <input id="prototypeName" type="text" placeholder="Who are you?" maxlength="200" required />
+          <input id="prototypeName" type="text" placeholder="Who are you?" maxlength="200" />
         </div>
 
         <div class="prototype-field">
@@ -748,12 +748,12 @@
 
         <div class="prototype-field">
           <label for="prototypeUse">How would you use the prototype?</label>
-          <textarea id="prototypeUse" placeholder="Briefly describe your use case..." maxlength="3000" required></textarea>
+          <textarea id="prototypeUse" placeholder="Briefly describe your use case..." maxlength="3000"></textarea>
         </div>
 
         <div class="prototype-field">
           <label for="prototypeContact">Email or other contact</label>
-          <input id="prototypeContact" type="text" placeholder="you@example.com" maxlength="300" required />
+          <input id="prototypeContact" type="text" placeholder="you@example.com" maxlength="300" />
         </div>
 
         <div class="prototype-status" id="prototypeStatus" role="status" aria-live="polite"></div>
@@ -878,10 +878,7 @@
     const description=document.getElementById("prototypeUse").value.trim();
     const contact=document.getElementById("prototypeContact").value.trim();
 
-    if(!name||!description||!contact){
-      showStatus("Please complete all required fields.","error");
-      return;
-    }
+
 
     submitButton.disabled=true;
     submitButton.textContent="Sending...";
@@ -890,7 +887,14 @@
       const response=await fetch(WORKER_URL,{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({name,prototypeType,useCases,priorities,description,contact})
+        body:JSON.stringify({
+          name: name || "Not provided",
+          prototypeType,
+          useCases,
+          priorities,
+          description: description || "Not provided",
+          contact: contact || "Not provided"
+        })
       });
 
       let result={};
@@ -915,7 +919,7 @@
       }
 
 
-      showStatus("Request sent. Thank you — we will review your use case and get back to you.","success");
+      showStatus("Request sent. Thank you for your interest! If you left contact details, we may get back to you.","success");
       form.reset();
       document.getElementById("prototypeIsm").checked=true;
     }catch(error){
