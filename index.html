@@ -710,44 +710,28 @@
           <label>Which prototype are you interested in?</label>
           <div class="prototype-options">
             <div class="prototype-option">
-              <input id="prototypeIsm" type="radio" name="prototypeType" value="ISM Finder — 2.4 / 5.8 GHz" checked />
-              <label for="prototypeIsm"><span class="prototype-option-title">ISM Finder</span><span class="prototype-option-subtitle">2.4 / 5.8 GHz, Wi-Fi / Bluetooth</span></label>
+              <input id="prototypeIsm" type="radio" name="prototypeType" value="Standard — 2.4 / 5.8 GHz" checked />
+              <label for="prototypeIsm"><span class="prototype-option-title">Standard</span><span class="prototype-option-subtitle">2.4 / 5.8 GHz, Wi-Fi / Bluetooth</span></label>
             </div>
             <div class="prototype-option">
-              <input id="prototypeWideband" type="radio" name="prototypeType" value="Professional / Wideband" />
-              <label for="prototypeWideband"><span class="prototype-option-title">Professional / Wideband</span><span class="prototype-option-subtitle">Multi-band RF monitoring</span></label>
-            </div>
-            <div class="prototype-option">
-              <input id="prototypeCustom" type="radio" name="prototypeType" value="Custom configuration" />
-              <label for="prototypeCustom"><span class="prototype-option-title">Custom</span><span class="prototype-option-subtitle">Specific bands or use case</span></label>
+              <input id="prototypeWideband" type="radio" name="prototypeType" value="Custom" />
+              <label for="prototypeWideband"><span class="prototype-option-title">Custom</span><span class="prototype-option-subtitle">Custom bands / custom receivers / specific use cases</span></label>
             </div>
           </div>
         </div>
 
         <div class="prototype-field">
-          <label>Primary use case</label>
+          <label>What matters to you? <span style="font-weight:400;color:#888">(Optional)</span></label>
           <div class="prototype-check-grid">
-            <label class="prototype-check"><input type="checkbox" name="useCase" value="Locate Wi-Fi / Bluetooth"> Locate Wi-Fi / Bluetooth</label>
-            <label class="prototype-check"><input type="checkbox" name="useCase" value="Detect unexpected RF activity"> Detect unexpected RF activity</label>
-            <label class="prototype-check"><input type="checkbox" name="useCase" value="Drone / perimeter awareness"> Drone / perimeter awareness</label>
-            <label class="prototype-check"><input type="checkbox" name="useCase" value="RF troubleshooting / interference"> RF troubleshooting / interference</label>
-            <label class="prototype-check"><input type="checkbox" name="useCase" value="Research / integration"> Research / integration</label>
+            <label class="prototype-check"><input type="checkbox" name="useCase" value="Direction finding"> Direction finding</label>
+            <label class="prototype-check"><input type="checkbox" name="useCase" value="Suspicious devices nearby"> Suspicious devices nearby</label>
+            <label class="prototype-check"><input type="checkbox" name="useCase" value="Signal measurement"> Signal measurement</label>
             <label class="prototype-check"><input type="checkbox" name="useCase" value="Other"> Other</label>
           </div>
         </div>
 
         <div class="prototype-field">
-          <label>What matters most? <span style="font-weight:400;color:#888">Optional</span></label>
-          <div class="prototype-check-grid">
-            <label class="prototype-check"><input type="checkbox" name="priority" value="Radio direction finding"> Radio Direction finding</label>
-            <label class="prototype-check"><input type="checkbox" name="priority" value="Wide frequency coverage"> Wide frequency coverage</label>
-            <label class="prototype-check"><input type="checkbox" name="priority" value="Fast alerts"> Fast alerts</label>
-            <label class="prototype-check"><input type="checkbox" name="priority" value="Logging / integration"> Logging / integration</label>
-          </div>
-        </div>
-
-        <div class="prototype-field">
-          <label for="prototypeUse">How would you use the prototype?</label>
+          <label for="prototypeUse">How would you use the prototype? <span style="font-weight:400;color:#888">(Optional)</span></label>
           <textarea id="prototypeUse" placeholder="Briefly describe your use case..." maxlength="3000"></textarea>
         </div>
 
@@ -873,8 +857,8 @@
 
     const name=document.getElementById("prototypeName").value.trim();
     const prototypeType=document.querySelector('input[name="prototypeType"]:checked')?.value||"";
-    const useCases=[...document.querySelectorAll('input[name="useCase"]:checked')].map(el=>el.value);
-    const priorities=[...document.querySelectorAll('input[name="priority"]:checked')].map(el=>el.value);
+    const useCases=Array.from(form.querySelectorAll('input[name="useCase"]:checked'), input=>input.value);
+    const priorities=[];
     const description=document.getElementById("prototypeUse").value.trim();
     const contact=document.getElementById("prototypeContact").value.trim();
     if (!contact) {
