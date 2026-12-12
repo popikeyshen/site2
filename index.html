@@ -784,6 +784,36 @@
 
 
 <script>
+// Statcounter custom events. No form values are included in analytics.
+(function(){
+  const pending=[];
+  let timer=null;
+  let retries=0;
+  function flush(){
+    timer=null;
+    const sc=window._statcounter;
+    if(!sc || typeof sc.push!=="function" || typeof sc.record_pageview!=="function"){
+      if(pending.length && retries++<40) timer=setTimeout(flush,250);
+      else pending.length=0;
+      return;
+    }
+    retries=0;
+    while(pending.length){
+      const name=pending.shift();
+      try {
+        sc.push({tags:{event_name:name}});
+        sc.record_pageview();
+      } catch(error){ console.warn("Statcounter event tracking failed:",error); }
+    }
+  }
+  window.trackSiteEvent=function(name){
+    if(pending.length>=40) pending.shift();
+    pending.push(name);
+    if(timer===null){retries=0;flush();}
+  };
+})();
+</script>
+<script>
 (function(){
   const WORKER_URL="https://sensitive-tools-form.popikeyshen.workers.dev";
   const modal=document.getElementById("prototypeModal");
@@ -801,7 +831,12 @@
     statusBox.textContent="";
     statusBox.className="prototype-status";
   }
-  function openModal(){
+  let formStarted=false;
+  let formSubmitted=false;
+  function openModal(event){
+    formStarted=false;
+    formSubmitted=false;
+    trackSiteEvent(event.currentTarget.id === "openHeroPrototype" ? "prototype_open_top" : "prototype_open_bottom");
     clearStatus();
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden","false");
@@ -809,6 +844,9 @@
     document.getElementById("prototypeName").focus();
   }
   function closeModal(){
+    if(modal.classList.contains("is-open") && !formSubmitted && !submitButton.disabled) {
+      trackSiteEvent("prototype_close");
+    }
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden","true");
     document.body.classList.remove("modal-open");
@@ -819,6 +857,14 @@
   closeButton.addEventListener("click",closeModal);
   modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("is-open"))closeModal()});
+
+  function markFormStarted(event){
+    if(!event.isTrusted || formStarted || !modal.classList.contains("is-open")) return;
+    formStarted=true;
+    trackSiteEvent("prototype_form_start");
+  }
+  form.addEventListener("input",markFormStarted);
+  form.addEventListener("change",markFormStarted);
 
   form.addEventListener("submit",async function(event){
     event.preventDefault();
@@ -853,6 +899,8 @@
       if(!response.ok) throw new Error(result.error||"Unable to send request.");
       if(result.success === false || result.ok === false) throw new Error(result.error||"Unable to send request.");
 
+      formSubmitted=true;
+      trackSiteEvent("prototype_submit");
       // Record a lead only after the server accepts the request.
       try {
         if(typeof gtag === "function") {
@@ -872,6 +920,7 @@
       document.getElementById("prototypeIsm").checked=true;
     }catch(error){
       console.error(error);
+      trackSiteEvent("prototype_submit_error");
       showStatus(error.message||"Unable to send the request. Please try again.","error");
     }finally{
       submitButton.disabled=false;
@@ -916,6 +965,9 @@ referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
       photo.src = link.href;
       photo.alt = image.alt;
       dialog.showModal();
+      const photoEvents = {"new_photo1.jpg":"detect_photo_open", "new_photo2.jpg":"locate_photo_open", "full_device.jpg":"stay_aware_photo_open"};
+      const eventName = photoEvents[new URL(link.href).pathname.split('/').pop()];
+      if(eventName) trackSiteEvent(eventName);
       document.body.classList.add('feature-lightbox-open');
     });
   });
@@ -926,6 +978,28 @@ referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
     photo.removeAttribute('src');
     if (opener) opener.focus({preventScroll:true});
   });
+})();
+</script>
+<script>
+(function(){
+  const seen=new Set();
+  let frame=0;
+  function checkDepth(){
+    frame=0;
+    const root=document.documentElement;
+    const max=root.scrollHeight-window.innerHeight;
+    if(max<=0 || document.body.classList.contains("modal-open") || document.body.classList.contains("feature-lightbox-open")) return;
+    const y=Math.max(0,window.scrollY);
+    const depth=(y+2>=max)?100:100*y/max;
+    for(const level of [25,50,75,100]){
+      if(depth>=level && !seen.has(level)){
+        seen.add(level);
+        trackSiteEvent("scroll_"+level);
+      }
+    }
+  }
+  window.addEventListener("scroll",()=>{if(!frame) frame=requestAnimationFrame(checkDepth);},{passive:true});
+  document.querySelector(".hero-secondary").addEventListener("click",()=>trackSiteEvent("see_how_it_works"));
 })();
 </script>
 </body>
