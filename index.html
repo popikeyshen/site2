@@ -541,6 +541,32 @@
       .spec-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
     @media(max-width:420px) { .hero-actions>* { width:100%; } }
+    /* 3D heatmap demo — an additional direction-finding mode. */
+    .heatmap-demo {
+      grid-column:1 / -1;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(220px,270px);
+      align-items:center;
+      gap:clamp(24px,5vw,68px);
+      padding:clamp(24px,4vw,48px);
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      scroll-margin-top:16px;
+    }
+    .heatmap-demo h2 { margin:0 0 12px; font-size:clamp(26px,3vw,36px); letter-spacing:-.03em; }
+    .heatmap-demo .heatmap-intro { margin:0 0 22px; color:#414141; line-height:1.55; font-size:17px; max-width:650px; }
+    .heatmap-demo .feature-points { max-width:650px; gap:16px; }
+    .heatmap-media { min-width:0; width:100%; max-width:270px; margin:0 auto; }
+    .heatmap-player { display:block; width:100%; aspect-ratio:9 / 16; border:0; border-radius:12px; background:#111; }
+    .heatmap-media figcaption { margin-top:10px; text-align:center; font-size:13px; color:#555; line-height:1.5; }
+    .heatmap-media a,.heatmap-jump { color:#0968f6; font-weight:700; text-decoration:none; }
+    .heatmap-media a:hover,.heatmap-jump:hover { text-decoration:underline; }
+    .heatmap-jump { display:inline-block; margin-top:10px; font-size:14px; }
+    @media(max-width:760px) {
+      .heatmap-demo { grid-template-columns:1fr; gap:24px; }
+      .heatmap-media { max-width:300px; }
+    }
   </style>
 </head>
 <body>
@@ -613,7 +639,7 @@
           <p class="feature-lead">Find where a selected signal comes from.</p>
           <ul class="feature-points">
             <li><strong>Select a device</strong>Choose a detected device from the list.</li>
-            <li><strong>Find its direction</strong>Turn the handheld unit and view the directional display.</li>
+            <li><strong>Find its direction</strong>Use the polar view or switch to the 3D heatmap to explore signal direction horizontally and vertically. <a class="heatmap-jump" href="#heatmap">Watch the heatmap demo ↓</a></li>
             <li><strong>Narrow down the source</strong>Use relative signal direction to guide your search.</li>
           </ul>
         </article>
@@ -635,6 +661,22 @@
             <li><strong>Privacy awareness</strong>Check for active signals that may come from wireless cameras or other transmitters.</li>
             <li><strong>Drone awareness</strong>Detect activity in supported bands; a signal alone does not confirm the device type.</li>
           </ul>
+        </article>
+
+        <article class="heatmap-demo" id="heatmap" aria-labelledby="heatmap-title">
+          <div class="heatmap-copy">
+            <h2 id="heatmap-title">See the 3D Heatmap in action</h2>
+            <p class="heatmap-intro">Explore signal direction around you, not just left and right, but also up and down. An additional direction-finding mode alongside the polar view.</p>
+            <ul class="feature-points">
+              <li><strong>Scan your surroundings</strong>Move the handheld device left, right, up and down. The map fills with colours as you scan.</li>
+              <li><strong>See where the signal is strongest</strong>Blue indicates weaker reception; red marks the strongest measured signal from the selected device.</li>
+              <li><strong>Follow the strongest signal</strong>Turn and tilt the unit toward the red hotspot. Align it with the centre crosshair to point toward the strongest received signal.</li>
+            </ul>
+          </div>
+          <figure class="heatmap-media">
+            <iframe class="heatmap-player" src="https://youtube.com/shorts/pTeHFKCc6Ls" title="3D heatmap prototype demonstration" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            <figcaption><a href="https://youtube.com/shorts/pTeHFKCc6Ls" target="_blank" rel="noopener noreferrer">Watch the heatmap demo on YouTube ↗</a></figcaption>
+          </figure>
         </article>
 
       </div>
