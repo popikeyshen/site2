@@ -558,7 +558,13 @@
     .heatmap-demo .heatmap-intro { margin:0 0 22px; color:#414141; line-height:1.55; font-size:17px; max-width:650px; }
     .heatmap-demo .feature-points { max-width:650px; gap:16px; }
     .heatmap-media { min-width:0; width:100%; max-width:270px; margin:0 auto; }
-    .heatmap-player { display:block; width:100%; aspect-ratio:9 / 16; border:0; border-radius:12px; background:#111; }
+    .heatmap-poster { display:grid; place-items:center; position:relative; isolation:isolate; overflow:hidden; width:100%; aspect-ratio:9 / 16; border-radius:12px; background:#171717; }
+    .heatmap-poster img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .heatmap-poster::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,.1); pointer-events:none; }
+    .heatmap-play { position:relative; z-index:1; display:grid; place-items:center; width:72px; height:50px; border-radius:14px; background:#e62117; box-shadow:0 3px 20px #0005; transition:transform .15s,background .15s; }
+    .heatmap-play::before { content:''; width:0; height:0; margin-left:4px; border-top:11px solid transparent; border-bottom:11px solid transparent; border-left:18px solid #fff; }
+    .heatmap-poster:hover .heatmap-play { background:#ff0000; transform:scale(1.06); }
+    .heatmap-poster:focus-visible { outline:3px solid #0968f6; outline-offset:4px; }
     .heatmap-media figcaption { margin-top:10px; text-align:center; font-size:13px; color:#555; line-height:1.5; }
     .heatmap-media a,.heatmap-jump { color:#0968f6; font-weight:700; text-decoration:none; }
     .heatmap-media a:hover,.heatmap-jump:hover { text-decoration:underline; }
@@ -674,8 +680,11 @@
             </ul>
           </div>
           <figure class="heatmap-media">
-            <iframe class="heatmap-player" src="https://youtube.com/shorts/pTeHFKCc6Ls" title="3D heatmap prototype demonstration" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
-            <figcaption><a href="https://youtube.com/shorts/pTeHFKCc6Ls" target="_blank" rel="noopener noreferrer">Watch the heatmap demo on YouTube ↗</a></figcaption>
+            <a class="heatmap-poster" href="https://youtube.com/shorts/pTeHFKCc6Ls?feature=share" target="_blank" rel="noopener noreferrer" aria-label="Play the 3D heatmap demonstration on YouTube (opens in a new tab)">
+              <img src="https://i.ytimg.com/vi/pTeHFKCc6Ls/hqdefault.jpg" alt="" loading="lazy" onerror="this.hidden=true; this.style.display='none'" />
+              <span class="heatmap-play" aria-hidden="true"></span>
+            </a>
+            <figcaption><a href="https://youtube.com/shorts/pTeHFKCc6Ls?feature=share" target="_blank" rel="noopener noreferrer">Watch the heatmap demo on YouTube ↗</a></figcaption>
           </figure>
         </article>
 
