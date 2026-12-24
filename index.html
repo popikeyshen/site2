@@ -512,7 +512,7 @@
     .drone-stage .drone-image { top:10%; left:4%; }
     .drone-stage .tower-image { height:70%; bottom:5%; }
     .drone-stage .car-image { width:clamp(120px,22vw,280px); }
-    .section-divider { margin:12px 0; }
+    .section-divider { margin:0; }
     .intro-section { padding:8px 24px 28px; }
     .compact-intro { font-size:17px; line-height:1.5; }
     .features { padding:36px 24px; scroll-margin-top:12px; }
@@ -587,12 +587,12 @@
     <section class="hero">
       <div class="hero-inner">
         <h1>Detect and locate wireless devices around you</h1>
-        <p class="intro">Discover nearby Wi-Fi, Bluetooth and other supported wireless signals. Select a detected device and find the direction of its signal — with a portable, battery-powered tool.</p>
+        <p class="intro">Discover nearby Wi-Fi, Bluetooth and other wireless signals. Select a detected device and find the direction of its signal — with a portable, battery-powered tool.</p>
         <div class="hero-actions">
           <button class="hero-cta" type="button" id="openHeroPrototype">Apply for a free prototype <span aria-hidden="true">→</span></button>
           <a class="hero-secondary" href="#features">See how it works ↓</a>
         </div>
-        <p class="hero-note">Working prototype · Limited early-access units · Selected applicants</p>
+        <p class="hero-note">Working prototype · Limited early-access units</p>
       </div>
     </section>
 
@@ -607,26 +607,21 @@
 
     <div class="section-divider"></div>
 
-    <section class="intro-section">
-
-      <p class="intro compact-intro">See individual detected devices, not just a signal strength reading. Explore the spectrum when you need more detail.</p>
-    </section>
-
     <section class="features" id="features">
       <div class="features-inner">
         <article class="feature">
           <div class="feature-number">01</div>
           <h2>Detect</h2>
-          <a class="feature-photo-link" href="images/new_photo1.jpg" aria-haspopup="dialog" aria-label="Open full-size photo">
+          <a class="feature-photo-link" href="images/new_photo1.png" aria-haspopup="dialog" aria-label="Open full-size photo">
             <figure class="feature-photo">
-            <span aria-hidden="true">new_photo1.jpg</span>
-            <img src="images/new_photo1.jpg" alt="Live spectrum and detected device list" loading="lazy" onerror="this.hidden=true; this.style.display='none'" onload="this.previousElementSibling.hidden=true" />
+            <span aria-hidden="true">new_photo1.png</span>
+            <img src="images/new_photo1.png" alt="Live spectrum and detected device list" loading="lazy" onerror="this.hidden=true; this.style.display='none'" onload="this.previousElementSibling.hidden=true" />
           </figure>
             <span class="feature-zoom">Click to enlarge</span>
           </a>
           <p class="feature-lead">See which wireless devices are around you.</p>
           <ul class="feature-points">
-            <li><strong>Device list</strong>No technical knowledge needed. See all detected nearby devices in a simple, scrollable list at the bottom of the screen.</li>
+            <li><strong>Device list</strong>No technical knowledge needed. See all detected nearby devices in a simple, scrollable list at the bottom of the screen. Devices with the strongest signals, typically those closest to you, appear at the top of the list.</li>
             <li><strong>Ignore unwanted devices</strong>Remove devices you are not interested in from the list and focus only on those that matter to you.</li>
             <li><strong>Live spectrum</strong>View wireless activity across the frequency band for professionals who need a more detailed view of radio signals.</li>
           </ul>
@@ -635,10 +630,10 @@
         <article class="feature">
           <div class="feature-number">02</div>
           <h2>Locate</h2>
-          <a class="feature-photo-link" href="images/new_photo2.jpg" aria-haspopup="dialog" aria-label="Open full-size photo">
+          <a class="feature-photo-link" href="images/new_photo2.png" aria-haspopup="dialog" aria-label="Open full-size photo">
             <figure class="feature-photo">
-            <span aria-hidden="true">new_photo2.jpg</span>
-            <img src="images/new_photo2.jpg" alt="Directional display for a selected device" loading="lazy" onerror="this.hidden=true; this.style.display='none'" onload="this.previousElementSibling.hidden=true" />
+            <span aria-hidden="true">new_photo2.png</span>
+            <img src="images/new_photo2.png" alt="Directional display for a selected device" loading="lazy" onerror="this.hidden=true; this.style.display='none'" onload="this.previousElementSibling.hidden=true" />
           </figure>
             <span class="feature-zoom">Click to enlarge</span>
           </a>
@@ -1009,7 +1004,7 @@ referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
       photo.src = link.href;
       photo.alt = image.alt;
       dialog.showModal();
-      const photoEvents = {"new_photo1.jpg":"detect_photo_open", "new_photo2.jpg":"locate_photo_open", "full_device.jpg":"stay_aware_photo_open"};
+      const photoEvents = {"new_photo1.png":"detect_photo_open", "new_photo2.png":"locate_photo_open", "full_device.jpg":"stay_aware_photo_open"};
       const eventName = photoEvents[new URL(link.href).pathname.split('/').pop()];
       if(eventName) trackSiteEvent(eventName);
       document.body.classList.add('feature-lightbox-open');
